@@ -2,13 +2,13 @@
 
 PixelLobby started as my static midterm project—a cozy social media site with pastel pink and light blue boxes using just HTML, CSS, and JS. Back then, the only login was `admin` / `1234`, and any new posts or likes disappeared the moment you hit refresh.
 
-For finals, I continued it into a working full-stack app. 
+For finals, I continued it into a working full-stack app.
 
 ## What I did for the requirements
 
 **Continuing the midterm app**
 - Kept the same look, layout, and pages (`index.html` and `src/css/style.css` didn't change at all).
-- Instead of hardcoded posts and fake alerts, `src/js/main.js` now uses Axios to talk to my backend at `http://127.0.0.1:8000`.
+- Instead of hardcoded posts and a hardcoded login, `src/js/main.js` now uses Axios to talk to my backend at `http://127.0.0.1:8000`.
 - Posts are looped backwards when rendered so the newest ones show up on top.
 - Escaped `<` to `&lt;` on usernames and post text so people can't drop HTML or scripts into the feed.
 
@@ -34,7 +34,7 @@ For finals, I continued it into a working full-stack app.
 - I've covered what changed, how to run it, what every route does, and the things that aren't finished yet.
 - FastAPI also gives live API docs at `http://127.0.0.1:8000/docs` while the server is running.
 
-## Demo
+## How to run
 
 Open a terminal inside `PixelLobby`:
 
@@ -47,7 +47,7 @@ Open a terminal inside `PixelLobby`:
 - `admin` / `1234` (role: `admin` — can post, like, and delete anyone's post)
 - `multi` / `1234` (role: `user` — can post, like, and delete only their own posts)
 
-*(There are also 3 starter posts from `multi`, `admin`, and `bobby` (kept from my midterm project) so the feed isn't empty on first load.)*
+*(There are also 3 starter posts from `multi`, `admin`, and `bobby`, kept from my midterm project, so the feed isn't empty on first load.)*
 
 ## API routes
 
