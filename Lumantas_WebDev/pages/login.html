@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel='stylesheet' href='../src/css/style.css'>
+</head>
+<body>
+
+<div id='login_box'>
+  <h2>Login</h2>
+
+  <!-- username and password boxes -->
+  <div>Username</div>
+  <input type='text' id='username'>
+  <div>Password</div>
+  <input type='password' id='password'>
+
+  <!-- error shows up here -->
+  <div id='error_msg'></div>
+
+  <button onclick='doLogin()'>Login</button>
+  <br><br>
+  <div class='small_text'>try username: admin and password: 1234</div>
+  <br>
+  <div>no account? <a href='signup.html'>sign up</a></div>
+  <div><a href='../index.html'>back home</a></div>
+</div>
+
+<script src='../src/js/main.js'></script>
+</body>
+</html>

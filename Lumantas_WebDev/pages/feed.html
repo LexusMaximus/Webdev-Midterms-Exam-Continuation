@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feed</title>
+<link rel='stylesheet' href='../src/css/style.css'>
+</head>
+<body>
+
+<!-- top bar -->
+<div id='top_section'>
+  <div id='logo_text'>PixelLobby</div>
+  <div id='nav_links'>
+    <a href='feed.html'>Feed</a>
+    <a href='profile.html'>Profile</a>
+    <a href='settings.html'>Settings</a>
+    <a href='about.html'>About</a>
+    <a href='login.html'>Logout</a>
+  </div>
+</div>
+
+<div id='column'>
+
+  <!-- new post -->
+  <div class='box' id='box1'>
+    <div><b>What's up?</b></div>
+    <br>
+    <textarea id='new_post_text'></textarea>
+    <br><br>
+    <button onclick='makePost()'>Post</button>
+  </div>
+
+  <!-- post stuff -->
+  <div id='feed_area'>
+
+    <!-- post 1 (hardcoded) -->
+    <div class='post'>
+      <div id='row'>
+        <img class='avatar_small' src='../assets/img/team2.jpg' alt='avatar'>
+        <div class='post_name'>Multi</div>
+      </div>
+      <div class='post_text'>winner winner chicken dinner</div>
+      <img class='post_img' src='../assets/img/post1.jpg' alt='win photo'>
+      <br><br>
+      <button onclick='likePost(this)' data-likes='12'>Like (12)</button>
+    </div>
+
+    <!-- post 2 -->
+    <div class='post'>
+      <div id='row'>
+        <img class='avatar_small' src='../assets/img/team1.jpg' alt='avatar'>
+        <div class='post_name'>LexusMaximus</div>
+      </div>
+      <div class='post_text'>I want to eat ice cream</div>
+      <button onclick='likePost(this)' data-likes='5'>Like (5)</button>
+    </div>
+
+    <!-- post 3 -->
+    <div class='post'>
+      <div id='row'>
+        <img class='avatar_small' src='../assets/img/avatar.png' alt='avatar'>
+        <div class='post_name'>Bobby</div>
+      </div>
+      <div class='post_text'>felt cute, might delete later</div>
+      <img class='post_img' src='../assets/img/post2.jpg' alt='cute photo'>
+      <br><br>
+      <button onclick='likePost(this)' data-likes='20'>Like (20)</button>
+    </div>
+
+  </div>
+</div>
+
+<div id='bottom_section'>PixelLobby 2026</div>
+
+<script src='../src/js/main.js'></script>
+</body>
+</html>

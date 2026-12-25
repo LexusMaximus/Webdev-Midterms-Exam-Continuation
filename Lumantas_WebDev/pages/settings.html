@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Settings</title>
+<link rel='stylesheet' href='../src/css/style.css'>
+</head>
+<body>
+
+<div id='top_section'>
+  <div id='logo_text'>PixelLobby</div>
+  <div id='nav_links'>
+    <a href='feed.html'>Feed</a>
+    <a href='profile.html'>Profile</a>
+    <a href='settings.html'>Settings</a>
+    <a href='about.html'>About</a>
+    <a href='login.html'>Logout</a>
+  </div>
+</div>
+
+<div id='column'>
+
+  <div class='box' id='box1'>
+    <h2>Settings</h2>
+
+    <div class='setting_label'>Display name</div>
+    <input type='text' id='set_name' value='LexusMaximus'>
+
+    <div class='setting_label'>Bio</div>
+    <input type='text' id='set_bio' value='Stuff...'>
+
+    <div class='setting_label'>Theme</div>
+    <!-- change page color functionality -->
+    <select id='theme_pick' onchange='changeTheme()'>
+      <option value='light'>Light (blue)</option>
+      <option value='dark'>Gray</option>
+      <option value='pink'>Pink</option>
+    </select>
+    <br>
+
+    <button onclick='saveSettings()'>Save</button>
+    <div id='save_msg'></div>
+  </div>
+
+  <div class='box' id='box2'>
+    <b>Log out</b>
+    <br><br>
+    <button onclick='doLogout()'>Logout</button>
+  </div>
+
+</div>
+
+<div id='bottom_section'>PixelLobby 2026</div>
+
+<script src='../src/js/main.js'></script>
+</body>
+</html>
