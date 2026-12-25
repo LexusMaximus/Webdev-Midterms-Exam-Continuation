@@ -1,3 +1,5 @@
+const API_URL = "http://127.0.0.1:8000";
+
 // js navigate through webpage (from index.html)
 function goToLogin() {
   // index.html is outside the pages folder so we need pages/ first
@@ -8,56 +10,73 @@ function goToSignup() {
   document.location.href = 'pages/signup.html';
 }
 
+// sends you to login if you are not logged in
+function checkLogin() {
+  if (!localStorage.getItem('username')) {
+    alert('please login first');
+    document.location.href = 'login.html';
+    return false;
+  }
+  return true;
+}
+
 // ---------- login ----------
 
-// checks the login form (pages/login.html)
-function doLogin() {
-  // grab whatever was typed in the boxes
+async function doLogin() {
   var user = document.getElementById('username').value;
   var pass = document.getElementById('password').value;
 
-  // prints sa console 
-  console.log('trying to login with ' + user);
-
-  // harcoded login
-  if (user == 'admin' && pass == '1234') {
-    // we are already in the pages folder so no pages/ needed here
+  try {
+    var res = await axios.post(API_URL + '/login', { username: user, password: pass });
+    localStorage.setItem('username', res.data.username);
+    localStorage.setItem('role', res.data.role);
     document.location.href = 'feed.html';
-  } else {
-    // show the red error text
-    document.getElementById('error_msg').innerHTML = 'wrong username or password';
+  } catch (error) {
+    if (error.response) {
+      document.getElementById('error_msg').innerHTML = error.response.data.detail;
+    } else {
+      document.getElementById('error_msg').innerHTML = 'cant reach the server';
+    }
   }
 }
 
 // ---------- signup ----------
 
-function doSignup() {
+async function doSignup() {
   var name = document.getElementById('signup_name').value;
   var email = document.getElementById('signup_email').value;
   var pass1 = document.getElementById('signup_pass').value;
   var pass2 = document.getElementById('signup_pass2').value;
 
-  // make sure nothing is empty
   if (name == '' || email == '' || pass1 == '') {
     document.getElementById('error_msg').innerHTML = 'fill in everything pls';
     return;
   }
 
-  // passwords have to match
   if (pass1 != pass2) {
     document.getElementById('error_msg').innerHTML = 'passwords dont match';
     return;
   }
 
-  // nothing gets saved since it's static
-  alert('account made for ' + name + '! now login');
-  document.location.href = 'login.html';
+  try {
+    var res = await axios.post(API_URL + '/register', { username: name, password: pass1 });
+    localStorage.setItem('username', res.data.username);
+    localStorage.setItem('role', res.data.role);
+    alert('account made for ' + res.data.username + '!');
+    document.location.href = 'feed.html';
+  } catch (error) {
+    if (error.response) {
+      document.getElementById('error_msg').innerHTML = error.response.data.detail;
+    } else {
+      document.getElementById('error_msg').innerHTML = 'cant reach the server';
+    }
+  }
 }
 
-// ---------- logout (used on feed, profile, settings) ----------
+// ---------- logout ----------
 
 function doLogout() {
-  // just go back to login page
+  localStorage.clear();
   document.location.href = 'login.html';
 }
 
