@@ -36,7 +36,7 @@ For finals, I continued it into a working full-stack app.
 
 ## How to run
 
-Open a terminal inside `PixelLobby`:
+Open a terminal inside `Lumantas_WebDev`:
 
 1. Install what's needed: `python -m pip install fastapi uvicorn sqlmodel`
 2. Start the server (keep this window open): `python -m uvicorn app:app --reload`
@@ -65,6 +65,7 @@ Open a terminal inside `PixelLobby`:
 
 - `app.py` — FastAPI server, CORS, starter data, and all the routes
 - `database.py` — sets up SQLite (`database.db`) and makes the tables
+- `database.db` — SQLite database generated from running the server locally
 - `models.py` — `User` and `Post` table shapes
 - `index.html` and `pages/` — all the frontend pages
 - `src/js/main.js` — Axios calls, login checks, feed rendering, and button functions
