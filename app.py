@@ -1,7 +1,7 @@
 import hashlib
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlmodel import Session, select
 
@@ -13,7 +13,6 @@ from models import User, Post
 async def lifespan(app: FastAPI):
     create_db_and_tables()
     with Session(engine) as session:
-        # only add starter data if the table is empty
         if not session.exec(select(User)).first():
             password = hashlib.sha256("1234".encode()).hexdigest()
             session.add(User(username="admin", password=password, role="admin"))
@@ -84,13 +83,15 @@ async def get_posts():
 
 
 @app.post("/posts")
-async def create_post(post: Post):
-    if not post.content or post.content.strip() == "":
-        raise HTTPException(status_code=400, detail="Post is empty")
+async def create_post(post: Post, x_user: str | None = Header(default=None)):
     with Session(engine) as session:
+        user = session.exec(select(User).where(User.username == x_user)).first()
+        if not user:
+            raise HTTPException(status_code=401, detail="Please login first")
+        if not post.content or post.content.strip() == "":
+            raise HTTPException(status_code=400, detail="Post is empty")
         post.id = None
-        if not post.author or post.author.strip() == "":
-            post.author = "admin"
+        post.author = x_user
         post.likes = 0
         session.add(post)
         session.commit()
@@ -109,3 +110,19 @@ async def like_post(post_id: int):
         session.commit()
         session.refresh(post)
         return {"id": post.id, "likes": post.likes}
+
+
+@app.delete("/posts/{post_id}")
+async def delete_post(post_id: int, x_user: str | None = Header(default=None)):
+    with Session(engine) as session:
+        post = session.get(Post, post_id)
+        if not post:
+            raise HTTPException(status_code=404, detail="Post not found")
+        user = session.exec(select(User).where(User.username == x_user)).first()
+        if not user:
+            raise HTTPException(status_code=401, detail="Please login first")
+        if post.author != user.username and user.role != "admin":
+            raise HTTPException(status_code=403, detail="Not allowed to delete this post")
+        session.delete(post)
+        session.commit()
+        return {"message": "Post deleted"}
