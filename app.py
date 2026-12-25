@@ -42,6 +42,41 @@ async def home():
     return {"message": "PixelLobby API is running"}
 
 
+@app.post("/register")
+async def register(user: User):
+    if not user.username or not user.password:
+        raise HTTPException(status_code=400, detail="Username and password are required")
+    user.username = user.username.strip()
+    if user.username == "" or user.password.strip() == "":
+        raise HTTPException(status_code=400, detail="Username and password are required")
+    with Session(engine) as session:
+        found = session.exec(select(User).where(User.username == user.username)).first()
+        if found:
+            raise HTTPException(status_code=400, detail="Username already exists")
+        user.id = None
+        user.password = hashlib.sha256(user.password.encode()).hexdigest()
+        user.role = "user"
+        session.add(user)
+        session.commit()
+        session.refresh(user)
+        return {"username": user.username, "role": user.role}
+
+
+@app.post("/login")
+async def login(user: User):
+    if not user.username or not user.password:
+        raise HTTPException(status_code=401, detail="Wrong username or password")
+    username = user.username.strip()
+    password = hashlib.sha256(user.password.encode()).hexdigest()
+    with Session(engine) as session:
+        found = session.exec(
+            select(User).where(User.username == username, User.password == password)
+        ).first()
+        if not found:
+            raise HTTPException(status_code=401, detail="Wrong username or password")
+        return {"username": found.username, "role": found.role}
+
+
 @app.get("/posts")
 async def get_posts():
     with Session(engine) as session:
