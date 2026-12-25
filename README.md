@@ -1,6 +1,6 @@
 # PixelLobby
 
-PixelLobby started as my static midterm project—a cozy social media site with pastel pink and light blue boxes using just HTML, CSS, and JS. Back then, the only login was `admin` / `1234`, and any new posts or likes disappeared the moment you hit refresh.
+PixelLobby started as my static midterm project, a cozy social media site with pastel pink and light blue boxes using just HTML, CSS, and JS. Back then, the only login was `admin` / `1234`, and any new posts or likes disappeared the moment you hit refresh.
 
 For finals, I continued it into a working full-stack app.
 
@@ -14,7 +14,7 @@ For finals, I continued it into a working full-stack app.
 
 **Using FastAPI**
 - Added a FastAPI backend (`app.py`) hooked up to a SQLite database (`database.db`) using SQLModel (`database.py` and `models.py`).
-- When the server starts, the `lifespan` function builds the tables automatically and drops in starter users and posts—only if the tables are empty so nothing duplicates.
+- When the server starts, the `lifespan` function builds the tables automatically and drops in starter users and posts, but only if the tables are empty so nothing duplicates.
 - Turned on CORS so opening `index.html` straight in the browser can still reach the API.
 
 **Authentication (checks who you are)**
@@ -27,7 +27,7 @@ For finals, I continued it into a working full-stack app.
 
 **Authorization (checks what you're allowed to do)**
 - Anyone who signs up through `/register` gets forced to `role = "user"` on the server, so nobody can sneak in as an admin.
-- Making a post (`POST /posts`) requires a valid `x-user` header that matches a real account in the database—otherwise you get `401`.
+- Making a post (`POST /posts`) requires a valid `x-user` header that matches a real account in the database. Otherwise you get `401`.
 - Deleting a post (`DELETE /posts/{post_id}`) checks on the server, not just by hiding the button on the page. Only the person who posted it or an `admin` can delete it; anyone else gets `403`.
 
 **Documentation**
@@ -44,8 +44,8 @@ Open a terminal inside `Lumantas_WebDev`:
 
 `database.db` and the starter data get created on their own the first time the server runs. If you don't want to make a new account right away, you can test with these:
 
-- `admin` / `1234` (role: `admin` — can post, like, and delete anyone's post)
-- `multi` / `1234` (role: `user` — can post, like, and delete only their own posts)
+- `admin` / `1234` (role: `admin`, can post, like, and delete anyone's post)
+- `multi` / `1234` (role: `user`, can post, like, and delete only their own posts)
 
 *(There are also 3 starter posts from `multi`, `admin`, and `bobby`, kept from my midterm project, so the feed isn't empty on first load.)*
 
@@ -63,14 +63,14 @@ Open a terminal inside `Lumantas_WebDev`:
 
 ## Quick look at the files
 
-- `app.py` — FastAPI server, CORS, starter data, and all the routes
-- `database.py` — sets up SQLite (`database.db`) and makes the tables
-- `database.db` — SQLite database generated from running the server locally
-- `models.py` — `User` and `Post` table shapes
-- `index.html` and `pages/` — all the frontend pages
-- `src/js/main.js` — Axios calls, login checks, feed rendering, and button functions
-- `src/css/style.css` — same cozy styling from midterms
-- `assets/img/` — logo, avatars, and starter photos
+- `app.py`: FastAPI server, CORS, starter data, and all the routes
+- `database.py`: sets up SQLite (`database.db`) and makes the tables
+- `database.db`: SQLite database generated from running the server locally
+- `models.py`: `User` and `Post` table shapes
+- `index.html` and `pages/`: all the frontend pages
+- `src/js/main.js`: Axios calls, login checks, feed rendering, and button functions
+- `src/css/style.css`: same cozy styling from midterms
+- `assets/img/`: logo, avatars, and starter photos
 
 ## Stuff that's still limited
 
@@ -78,6 +78,6 @@ Open a terminal inside `Lumantas_WebDev`:
 - Passwords use plain SHA-256 with no salt, which isn't safe enough for a real site.
 - Anyone can hit the like route without logging in and like the same post as many times as they want.
 - Settings, bio, profile stats, and the signup email box aren't saved to the database (and the theme color resets when you refresh).
-- New posts are text only—the two photos on the starter posts are matched in `main.js` by author and text.
+- New posts are text only. The two photos on the starter posts are matched in `main.js` by author and text.
 - Usernames with emoji might fail when trying to post or delete.
-- Everything only runs locally on my computer (`127.0.0.1:8000`).
+- Everything only runs locally (`127.0.0.1:8000`).
