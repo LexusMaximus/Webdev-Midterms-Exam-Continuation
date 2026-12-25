@@ -82,41 +82,98 @@ function doLogout() {
 
 // ---------- feed ----------
 
-// makes a new post when you click the post button
-function makePost() {
-  var text = document.getElementById('new_post_text').value;
+async function loadFeed() {
+  if (!checkLogin()) return;
 
-  // dont post if its empty
-  if (text == '') {
+  var username = localStorage.getItem('username');
+  var role = localStorage.getItem('role');
+
+  try {
+    var res = await axios.get(API_URL + '/posts');
+    var posts = res.data;
+    var html = '';
+
+    // count backwards so the newest post is on top
+    for (var i = posts.length - 1; i >= 0; i--) {
+      var post = posts[i];
+      // turn < into text so people cant post html or scripts
+      var author = post.author.replace(/</g, '&lt;');
+      var content = post.content.replace(/</g, '&lt;');
+
+      html = html + "<div class='post'>";
+      html = html + "<div id='row'>";
+      var avatar = 'avatar.png';
+      if (post.author == 'multi') {
+        avatar = 'team2.jpg';
+      } else if (post.author == 'admin') {
+        avatar = 'team1.jpg';
+      }
+      html = html + "<img class='avatar_small' src='../assets/img/" + avatar + "' alt='avatar'>";
+      html = html + "<div class='post_name'>" + author + "</div>";
+      html = html + "</div>";
+      html = html + "<div class='post_text'>" + content + "</div>";
+      // photos for the two starter posts from the midterm
+      if (post.author == 'multi' && post.content == 'winner winner chicken dinner') {
+        html = html + "<img class='post_img' src='../assets/img/post1.jpg' alt='win photo'><br><br>";
+      }
+      if (post.author == 'bobby' && post.content == 'felt cute, might delete later') {
+        html = html + "<img class='post_img' src='../assets/img/post2.jpg' alt='cute photo'><br><br>";
+      }
+      html = html + "<button onclick='likePost(" + post.id + ")'>Like (" + post.likes + ")</button> ";
+      if (post.author == username || role == 'admin') {
+        html = html + "<button onclick='deletePost(" + post.id + ")'>Delete</button>";
+      }
+      html = html + "</div>";
+    }
+
+    document.getElementById('feed_area').innerHTML = html;
+  } catch (error) {
+    alert('could not load posts, is the server running?');
+  }
+}
+
+async function makePost() {
+  if (!checkLogin()) return;
+
+  var text = document.getElementById('new_post_text').value;
+  var username = localStorage.getItem('username');
+
+  if (text.trim() == '') {
     alert('type something first');
     return;
   }
 
-  // build the html for the new post as a string
-  var newPost = "<div class='post'>";
-  newPost = newPost + "<div id='row'>";
-  newPost = newPost + "<div class='avatar_small'></div>";
-  newPost = newPost + "<div class='post_name'>admin</div>";
-  newPost = newPost + "</div>";
-  newPost = newPost + "<div class='post_text'>" + text + "</div>";
-  newPost = newPost + "<button onclick='likePost(this)' data-likes='0'>Like (0)</button>";
-  newPost = newPost + "</div>";
-
-  // put new post on TOP of the others
-  var feed = document.getElementById('feed_area');
-  feed.innerHTML = newPost + feed.innerHTML;
-
-  // clear the box
-  document.getElementById('new_post_text').value = '';
+  try {
+    await axios.post(API_URL + '/posts', { content: text }, { headers: { 'x-user': username } });
+    document.getElementById('new_post_text').value = '';
+    loadFeed();
+  } catch (error) {
+    alert('could not post');
+  }
 }
 
-// adds 1 to the like button that was clicked
-function likePost(btn) {
-  // the number is saved in the data-likes thing on the button
-  var num = parseInt(btn.getAttribute('data-likes'));
-  num = num + 1;
-  btn.setAttribute('data-likes', num);
-  btn.innerHTML = 'Like (' + num + ')';
+async function likePost(id) {
+  if (!checkLogin()) return;
+
+  try {
+    await axios.post(API_URL + '/posts/' + id + '/like');
+    loadFeed();
+  } catch (error) {
+    alert('could not like the post');
+  }
+}
+
+async function deletePost(id) {
+  if (!checkLogin()) return;
+
+  var username = localStorage.getItem('username');
+
+  try {
+    await axios.delete(API_URL + '/posts/' + id, { headers: { 'x-user': username } });
+    loadFeed();
+  } catch (error) {
+    alert('could not delete the post');
+  }
 }
 
 // ---------- settings ----------

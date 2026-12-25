@@ -14,7 +14,7 @@
     <a href='profile.html'>Profile</a>
     <a href='settings.html'>Settings</a>
     <a href='about.html'>About</a>
-    <a href='login.html'>Logout</a>
+    <a href='#' onclick='doLogout()'>Logout</a>
   </div>
 </div>
 
@@ -30,47 +30,13 @@
   </div>
 
   <!-- post stuff -->
-  <div id='feed_area'>
-
-    <!-- post 1 (hardcoded) -->
-    <div class='post'>
-      <div id='row'>
-        <img class='avatar_small' src='../assets/img/team2.jpg' alt='avatar'>
-        <div class='post_name'>Multi</div>
-      </div>
-      <div class='post_text'>winner winner chicken dinner</div>
-      <img class='post_img' src='../assets/img/post1.jpg' alt='win photo'>
-      <br><br>
-      <button onclick='likePost(this)' data-likes='12'>Like (12)</button>
-    </div>
-
-    <!-- post 2 -->
-    <div class='post'>
-      <div id='row'>
-        <img class='avatar_small' src='../assets/img/team1.jpg' alt='avatar'>
-        <div class='post_name'>LexusMaximus</div>
-      </div>
-      <div class='post_text'>I want to eat ice cream</div>
-      <button onclick='likePost(this)' data-likes='5'>Like (5)</button>
-    </div>
-
-    <!-- post 3 -->
-    <div class='post'>
-      <div id='row'>
-        <img class='avatar_small' src='../assets/img/avatar.png' alt='avatar'>
-        <div class='post_name'>Bobby</div>
-      </div>
-      <div class='post_text'>felt cute, might delete later</div>
-      <img class='post_img' src='../assets/img/post2.jpg' alt='cute photo'>
-      <br><br>
-      <button onclick='likePost(this)' data-likes='20'>Like (20)</button>
-    </div>
-
-  </div>
+  <div id='feed_area'></div>
 </div>
 
 <div id='bottom_section'>PixelLobby 2026</div>
 
+<script src='https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js'></script>
 <script src='../src/js/main.js'></script>
+<script>loadFeed();</script>
 </body>
 </html>
