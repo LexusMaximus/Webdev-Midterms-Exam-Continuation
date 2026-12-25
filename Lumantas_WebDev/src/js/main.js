@@ -20,6 +20,18 @@ function checkLogin() {
   return true;
 }
 
+// about page shows different links when logged in
+function updateAboutNav() {
+  if (localStorage.getItem('username')) {
+    var links = "<a href='feed.html'>Feed</a>";
+    links = links + "<a href='profile.html'>Profile</a>";
+    links = links + "<a href='settings.html'>Settings</a>";
+    links = links + "<a href='about.html'>About</a>";
+    links = links + "<a href='#' onclick='doLogout()'>Logout</a>";
+    document.getElementById('nav_links').innerHTML = links;
+  }
+}
+
 // ---------- login ----------
 
 async function doLogin() {
@@ -174,6 +186,15 @@ async function deletePost(id) {
   } catch (error) {
     alert('could not delete the post');
   }
+}
+
+// ---------- profile ----------
+
+function loadProfile() {
+  if (!checkLogin()) return;
+
+  document.getElementById('profile_name').textContent = localStorage.getItem('username');
+  document.getElementById('profile_role').textContent = 'role: ' + localStorage.getItem('role');
 }
 
 // ---------- settings ----------

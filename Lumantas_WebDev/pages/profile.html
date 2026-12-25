@@ -13,7 +13,7 @@
     <a href='profile.html'>Profile</a>
     <a href='settings.html'>Settings</a>
     <a href='about.html'>About</a>
-    <a href='login.html'>Logout</a>
+    <a href='#' onclick='doLogout()'>Logout</a>
   </div>
 </div>
 
@@ -27,7 +27,8 @@
 
   <!-- name, bio and numbers -->
   <div id='profile_info'>
-    <h2>LexusMaximus</h2>
+    <h2 id='profile_name'>LexusMaximus</h2>
+    <div id='profile_role'></div>
     <div>i like video games.</div>
     <div id='stats_row'>
       <div class='stat_box'><b>24</b><br>Posts</div>
@@ -57,5 +58,6 @@
 <div id='bottom_section'>PixelLobby 2026</div>
 
 <script src='../src/js/main.js'></script>
+<script>loadProfile();</script>
 </body>
 </html>
