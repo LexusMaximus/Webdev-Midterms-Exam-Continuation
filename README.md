@@ -14,19 +14,19 @@ For finals, I continued it into a working full-stack app.
 
 **Using FastAPI**
 - Added a FastAPI backend (`app.py`) hooked up to a SQLite database (`database.db`) using SQLModel (`database.py` and `models.py`).
-- When the server starts, the `lifespan` function builds the tables automatically and drops in starter users and posts, but only if the tables are empty so nothing duplicates.
+- When the server starts, the `lifespan` function builds the tables automatically and adds starter users and posts, but only if the tables are empty so nothing duplicates.
 - Turned on CORS so opening `index.html` straight in the browser can still reach the API.
 
 **Authentication (checks who you are)**
 - `/register` checks for blank fields and taken usernames (`400`), hashes the password with `hashlib.sha256`, and saves the account.
 - `/login` hashes whatever you type and matches it against the database. Wrong logins return `401`.
 - After signing in or signing up, the browser saves your `username` and `role` in `localStorage` and sends you straight to `feed.html`.
-- `checkLogin()` kicks you back to `login.html` if you try opening `feed.html`, `profile.html`, or `settings.html` while logged out.
+- `checkLogin()` sends you back to `login.html` if you try opening `feed.html`, `profile.html`, or `settings.html` while logged out.
 - `doLogout()` clears `localStorage` and brings you back to the login page.
 - `profile.html` shows the real username and role you're logged in with, and `about.html` swaps its nav bar depending on whether you're logged in (`updateAboutNav()`).
 
 **Authorization (checks what you're allowed to do)**
-- Anyone who signs up through `/register` gets forced to `role = "user"` on the server, so nobody can sneak in as an admin.
+- Anyone who signs up through `/register` gets forced to `role = "user"` on the server, so new accounts can't be admins.
 - Making a post (`POST /posts`) requires a valid `x-user` header that matches a real account in the database. Otherwise you get `401`.
 - Deleting a post (`DELETE /posts/{post_id}`) checks on the server, not just by hiding the button on the page. Only the person who posted it or an `admin` can delete it; anyone else gets `403`.
 
